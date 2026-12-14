@@ -103,7 +103,7 @@ section{position:relative;scroll-margin-top:calc(var(--nav-h) - 6px)}
   display:inline-flex;align-items:center;gap:.9rem;
   font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400;
 }
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--gold);opacity:.7}
 
 /* Titoli: sans-serif leggero e lineare, sobrio e maschile */
 .title{
@@ -114,16 +114,13 @@ section{position:relative;scroll-margin-top:calc(var(--nav-h) - 6px)}
 .lead{color:var(--ivory-70);max-width:62ch}
 
 
-/* Link fine-line sottolineato */
+/* Link d'azione: solo testo e freccia, nessuna sottolineatura */
 .fine-link{
-  position:relative;display:inline-flex;align-items:center;gap:.55rem;
-  font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);padding-bottom:.35rem;
+  position:relative;display:inline-flex;align-items:center;gap:.55rem;min-height:40px;
+  font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);
+  transition:color .4s var(--ease);
 }
-.fine-link::after{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
-  background:var(--gold);transform-origin:left;transform:scaleX(.35);transition:transform .5s var(--ease);
-}
-.fine-link:hover::after{transform:scaleX(1)}
+.fine-link:hover{color:var(--ivory)}
 .fine-link .arr{transition:transform .4s var(--ease)}
 .fine-link:hover .arr{transform:translateX(5px)}
 
@@ -339,10 +336,9 @@ section{position:relative;scroll-margin-top:calc(var(--nav-h) - 6px)}
    5. SEZIONI — sfondi a sfumatura continua
    Ogni sezione inizia col colore con cui finisce la precedente
    ========================================================= */
-.about   {background:linear-gradient(180deg,var(--carbon) 0%,var(--anthra) 45%,var(--t-about) 100%);padding:var(--sec-y) 0 calc(var(--sec-y)*.8)}
+.about   {background:linear-gradient(180deg,var(--carbon) 0%,var(--anthra) 45%,var(--t-about) 100%);padding:calc(var(--sec-y) + 1.5rem) 0 calc(var(--sec-y)*.8)}
 .services{background:linear-gradient(180deg,var(--t-about) 0%,var(--espresso) 45%,var(--t-svc) 100%);padding:var(--sec-y) 0}
-.reviews {background:linear-gradient(180deg,var(--t-svc) 0%,var(--slate) 45%,var(--t-rev) 100%);padding:calc(var(--sec-y)*.55) 0}
-.booking {background:linear-gradient(180deg,var(--t-rev) 0%,var(--espresso) 50%,var(--t-book) 100%);padding:var(--sec-y) 0}
+.booking {background:linear-gradient(180deg,var(--t-svc) 0%,var(--espresso) 50%,var(--t-book) 100%);padding:var(--sec-y) 0}
 .hours   {background:linear-gradient(180deg,var(--t-book) 0%,var(--slate) 50%,var(--t-hours) 100%);padding:var(--sec-y) 0}
 footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%,var(--carbon) 100%)}
 
@@ -354,36 +350,44 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 /* =========================================================
    6. CHI SIAMO + GALLERIA
    ========================================================= */
-.about__grid{display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(2.5rem,6vw,6rem);row-gap:0;align-items:start}
-.about__eyebrow{grid-column:1/-1;margin-bottom:1.1rem}
+/* "Chi Siamo" con aree di griglia:
+   desktop  → testo a sinistra; statistiche e tre punti a destra
+   tablet   → statistiche sotto il testo; tre punti a lato
+   telefono → tutto in colonna */
+.about__grid{
+  display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(2.5rem,6vw,6rem);row-gap:0;align-items:start;
+  grid-template-areas:"eye eye" "text facts" "text values";
+}
+.about__eyebrow{grid-area:eye;margin-bottom:1.1rem}
+.about__text{grid-area:text}
+.about__grid .facts{grid-area:facts;margin-top:.6rem;padding-top:.2rem}
+.about__grid .values{grid-area:values}
 /* Titolo senza margine superiore: la sua prima riga si allinea al bordo alto del riquadro a destra */
 .about__text .title{margin-top:0;padding-top:.08em}
-.about__side{padding-top:.35rem}
 .about__text p+p{margin-top:1.1rem}
 .about__text strong{color:var(--ivory);font-weight:400}
 
-.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-dim);border-left:1px solid var(--line-dim)}
-.fact{padding:1.6rem 1.4rem;border-right:1px solid var(--line-dim);border-bottom:1px solid var(--line-dim)}
+/* Statistiche: solo numeri e testi, senza cornici */
+.facts{display:grid;grid-template-columns:auto;justify-content:start}
+.fact{padding:0}
 .fact b{display:block;font-size:2.5rem;line-height:1;color:var(--gold-soft)}
 .fact span{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-45);margin-top:.6rem}
 .values{list-style:none;margin-top:2rem}
-.values li{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-dim);font-size:.95rem;color:var(--ivory-70)}
-.values li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7rem;border:1px solid var(--gold);transform:rotate(45deg)}
+/* Tre punti: solo testo, senza simboli decorativi */
+.values li{padding:1rem 0;border-bottom:1px solid var(--line-dim);font-size:.95rem;color:var(--ivory-70)}
 
 /* Carosello marquee continuo */
 .marquee{margin-top:clamp(3.5rem,7vw,5.5rem);overflow:hidden;position:relative;
   -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 /* Il movimento è gestito in JavaScript (requestAnimationFrame): continuo e senza blocchi */
-.marquee__track{padding:0 0 2.6rem;display:flex;gap:1.25rem;width:max-content;will-change:transform;backface-visibility:hidden}
+.marquee__track{padding:0;align-items:flex-start;display:flex;gap:1.25rem;width:max-content;will-change:transform;backface-visibility:hidden}
 .ph{
   position:relative;flex:none;width:clamp(210px,24vw,300px);aspect-ratio:4/5;overflow:hidden;
   border:1px solid var(--line-dim);
   background:linear-gradient(150deg,#3e332a,#29241f 70%);
   transition:transform .8s var(--ease),border-color .6s;
 }
-/* Alternanza regolare: schede pari in alto, dispari più in basso */
-.ph{transform:translateY(0)}
-.ph--low{transform:translateY(2.2rem)}
+/* Galleria: tutte le foto sulla stessa linea, stessa altezza */
 .ph img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:transform 1.2s var(--ease),filter .8s var(--ease)}
 /* Velatura calda sopra ogni foto: armonizza le immagini con la palette */
 .ph::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -395,19 +399,22 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 /* =========================================================
    7. SERVIZI
    ========================================================= */
-.sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
-.sec-head .lead{margin:0 auto}
+/* Intestazioni di sezione allineate al margine sinistro del blocco */
+.sec-head{text-align:left;display:flex;flex-direction:column;align-items:flex-start;margin-bottom:clamp(2rem,4vw,3rem)}
+.sec-head .lead{margin:0}
+.sec-head .title{margin-bottom:0}
+.booking .sec-head{max-width:900px;margin-left:auto;margin-right:auto}
 
 /* Barra filtro categorie */
-.filter{display:flex;justify-content:center;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
-  border-top:1px solid var(--line-dim);border-bottom:1px solid var(--line-dim);padding:.6rem;margin-bottom:clamp(2.5rem,5vw,4rem);perspective:600px}
+.filter{display:flex;justify-content:flex-start;gap:.4rem clamp(.4rem,1.4vw,1.2rem);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  padding:.2rem 0;margin-left:-.55rem;margin-bottom:clamp(2.5rem,5vw,4rem);perspective:600px}
 .filter::-webkit-scrollbar{display:none}
 .filter button{
-  flex:none;background:none;border:0;cursor:pointer;padding:.75rem 1.1rem;
+  flex:none;background:none;border:0;cursor:pointer;padding:.65rem .55rem;
   font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-45);
   transition:color .4s var(--ease),transform .5s var(--ease),text-shadow .4s;position:relative;
 }
-.filter button::after{content:"";position:absolute;left:1.1rem;right:1.1rem;bottom:.35rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
+.filter button::after{content:"";position:absolute;left:.55rem;right:.55rem;bottom:.35rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
 .filter button:hover{color:var(--ivory);transform:translateZ(18px) rotateX(10deg);text-shadow:0 6px 14px rgba(0,0,0,.6)}
 .filter button.active{color:var(--gold-soft)}
 .filter button.active::after{transform:scaleX(1)}
@@ -437,76 +444,75 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 /* =========================================================
    8. RECENSIONI
    ========================================================= */
-.rating{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-top:.4rem}
-.rating b{font-size:clamp(3.2rem,6.5vw,4.4rem);line-height:1;color:var(--gold-soft)}
-.stars{display:flex;gap:4px;color:var(--gold)}
-.stars svg{width:17px;height:17px}
-.rating small{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-45);margin-top:.45rem;text-align:left}
+/* =========================================================
+   RECENSIONI: fascia compatta sotto la galleria di "Chi Siamo"
+   ========================================================= */
+.rev-strip{
+  display:grid;grid-template-columns:200px 1fr 200px;align-items:center;
+  column-gap:clamp(1.2rem,3vw,2.5rem);margin-top:clamp(3.2rem,6vw,4.6rem);
+  scroll-margin-top:calc(var(--nav-h) + 1rem);
+}
+.rating{display:flex;align-items:center;gap:.8rem;justify-self:start}
+/* colonna destra vuota: serve solo a tenere il testo al centro esatto */
+.rev-strip::after{content:""}
+.rating b{font-size:clamp(2.2rem,3.6vw,2.8rem);line-height:1;color:var(--gold-soft)}
+.stars{display:flex;gap:3px;color:var(--gold)}
+.stars svg{width:13px;height:13px}
+.rating small{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-45);margin-top:.35rem}
 
-.slider{position:relative;max-width:860px;margin:0 auto}
+.slider{position:relative;width:100%;max-width:640px;margin:0 auto;text-align:center}
 .slider__viewport{overflow:hidden;cursor:pointer}
-/* Le recensioni sono sovrapposte nella stessa cella: l'altezza resta stabile
-   e il cambio avviene con una dissolvenza morbida, senza scatti */
+/* Le recensioni sono sovrapposte: altezza stabile, cambio in dissolvenza */
 .slider__track{display:grid}
-.review{grid-area:1/1;align-self:center;text-align:center;padding:1rem clamp(.5rem,5vw,4rem);user-select:none;
-  opacity:0;visibility:hidden;transform:translateY(10px);
+.review{grid-area:1/1;align-self:center;user-select:none;
+  opacity:0;visibility:hidden;transform:translateY(8px);
   transition:opacity .9s var(--ease),transform .9s var(--ease),visibility 0s linear .9s}
 .review.active{opacity:1;visibility:visible;transform:none;transition:opacity .9s .25s var(--ease),transform .9s .25s var(--ease),visibility 0s}
-.review__q{font-family:var(--f-serif);font-size:4rem;line-height:.6;color:var(--gold);opacity:.6;height:2rem}
-.review{padding-bottom:.5rem}
-.review blockquote{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(1.3rem,2.6vw,1.85rem);line-height:1.45;color:var(--ivory)}
+/* Font semplice e lineare, dimensioni contenute */
+.review blockquote{font-family:var(--f-sans);font-style:normal;font-weight:300;font-size:clamp(.92rem,1.3vw,1.02rem);line-height:1.65;color:var(--ivory-70)}
 
-.slider__ctrl{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:2.4rem}
+/* Riga: freccia ← | recensione | freccia → */
+.slider__row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:clamp(.3rem,1.5vw,1rem)}
 /* Freccette minimali, solo linea */
-.arrow{display:grid;place-items:center;background:none;border:0;padding:.4rem;cursor:pointer;color:var(--ivory-45);transition:color .4s,transform .4s var(--ease)}
+.arrow{display:grid;place-items:center;background:none;border:0;padding:.5rem;min-width:36px;min-height:36px;cursor:pointer;color:var(--ivory-45);transition:color .4s,transform .4s var(--ease)}
 .arrow:hover{color:var(--gold-soft)}
 .arrow[data-dir="-1"]:hover{transform:translateX(-3px)}
 .arrow[data-dir="1"]:hover{transform:translateX(3px)}
-.arrow svg{width:20px;height:14px}
-.dots{display:flex;gap:.6rem}
-.dots button{width:22px;height:13px;border:0;background:var(--ivory-15);cursor:pointer;padding:6px 0;background-clip:content-box;transition:background-color .4s,width .4s var(--ease)}
-.dots button.active{background-color:var(--gold);width:40px}
-.reviews__link{text-align:center;margin-top:1.4rem}
-/* ---- Recensioni in formato "mini sezione" ---- */
-.reviews .sec-head{margin-bottom:clamp(1.2rem,2.5vw,1.8rem)}
-.reviews .title{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:.6rem 0 .9rem}
-.reviews .rating{gap:.9rem;margin-top:0}
-.reviews .rating b{font-size:clamp(2.3rem,4.4vw,3rem)}
-.reviews .rating small{font-size:.64rem;margin-top:.3rem}
-.reviews .stars svg{width:14px;height:14px}
-.reviews .slider{max-width:720px}
-.reviews .review{padding:.2rem clamp(.5rem,4vw,2.5rem)}
-.reviews .review__q{font-size:2.8rem;height:1.3rem;margin-bottom:.2rem}
-.reviews .review blockquote{font-size:clamp(1.08rem,1.9vw,1.35rem);line-height:1.5}
-.reviews .slider__ctrl{margin-top:1.2rem;gap:1.2rem}
+.arrow svg{width:18px;height:12px}
+.reviews__link{margin-top:.6rem}
+.reviews__link .fine-link{font-size:.68rem}
 
 /* =========================================================
    9. PRENOTAZIONI + CONFIGURATORE
    ========================================================= */
-.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2vw,1.6rem);max-width:900px;margin:0 auto}
+/* Riquadri piccoli di contatto, sempre affiancati */
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.6vw,1.1rem);max-width:900px;margin:clamp(.8rem,1.6vw,1.1rem) auto 0}
 .channel{
-  position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.8rem,3vw,2.6rem);
-  border:1px solid var(--line-dim);background:linear-gradient(160deg,rgba(236,226,204,.025),transparent 60%);
-  transition:border-color .5s,background .5s,transform .5s var(--ease);
+  position:relative;display:flex;align-items:center;gap:clamp(.6rem,1.4vw,1rem);min-width:0;
+  padding:clamp(.8rem,1.8vw,1.1rem) clamp(.8rem,2vw,1.4rem);
+  border:1px solid var(--line-dim);background:linear-gradient(160deg,rgba(236,226,204,.03),transparent 60%);
+  transition:border-color .5s,background .5s;
 }
 .channel:hover{border-color:var(--line);background:linear-gradient(160deg,rgba(205,171,116,.07),transparent 65%)}
-.channel > svg{width:34px;height:34px;color:var(--gold-soft);margin-bottom:1.6rem}
-.channel small{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.channel h3{font-family:var(--f-title);font-weight:300;font-size:1.6rem;margin:.4rem 0 .5rem}
-.channel h3.num{font-size:1.6rem;letter-spacing:.06em}
-.channel p{color:var(--ivory-70);font-size:.95rem;margin-bottom:1.6rem;flex:1}
-/* Azioni dei canali: solo testo e freccia, senza linea sotto */
-.channel .fine-link{padding-bottom:0}
-.channel .fine-link::after{display:none}
-.channel:hover .fine-link{color:var(--ivory)}
-.channel:hover .fine-link .arr{transform:translateX(5px)}
+.channel > svg:first-child{width:clamp(20px,2.4vw,26px);height:clamp(20px,2.4vw,26px);flex:none;color:var(--gold-soft)}
+.channel__txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.channel small{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.channel b{font-weight:300;font-size:clamp(.92rem,1.7vw,1.2rem);letter-spacing:.05em;color:var(--ivory);white-space:nowrap;margin-top:.1rem}
+.channel__arr{width:16px;height:16px;flex:none;color:var(--ivory-45);transition:transform .45s var(--ease),color .45s}
+.channel:hover .channel__arr{transform:translateX(4px);color:var(--gold-soft)}
+/* Telefono: leggermente più discreto */
+.channel--soft{background:transparent;border-color:rgba(205,171,116,.13)}
+.channel--soft b{color:var(--ivory-70)}
 
 /* Configuratore WhatsApp: riquadro compatto e leggero */
 .config{
-  max-width:900px;margin:clamp(2rem,4vw,3rem) auto 0;padding:clamp(1.3rem,3vw,2.1rem) clamp(1.2rem,3.4vw,2.4rem);
+  max-width:900px;margin:0 auto;padding:clamp(1.3rem,3vw,2.1rem) clamp(1.2rem,3.4vw,2.4rem);
   border:1px solid var(--line-dim);position:relative;
   background:linear-gradient(135deg,rgba(38,34,31,.55),rgba(60,49,41,.42));
 }
+/* Breve evidenziazione quando si arriva da "Richiedi appuntamento" */
+.config.flash{animation:cfgFlash 1.6s var(--ease)}
+@keyframes cfgFlash{0%{box-shadow:0 0 0 0 rgba(205,171,116,0);border-color:var(--line-dim)}25%{box-shadow:0 0 0 6px rgba(205,171,116,.14);border-color:var(--gold)}100%{box-shadow:0 0 0 0 rgba(205,171,116,0);border-color:var(--line-dim)}}
 .config::before,.config::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;opacity:.7}
 .config::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
 .config::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
@@ -555,7 +561,7 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 /* Giorno corrente: indicazione discreta, aggiornata in automatico */
 .week li.today .d::after{content:"· oggi";margin-left:.65rem;font-family:var(--f-sans);font-weight:300;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-45);vertical-align:middle}
 
-.addr{font-family:var(--f-title);font-weight:300;font-size:clamp(1.35rem,2.3vw,1.7rem);line-height:1.3;margin:1.2rem 0 .3rem}
+.addr{display:block;transition:color .4s;font-family:var(--f-title);font-weight:300;font-size:clamp(1.35rem,2.3vw,1.7rem);line-height:1.3;margin:1.2rem 0 .3rem}
 .addr small{display:block;font-family:var(--f-sans);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:.4rem}
 .logi{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.9rem}
 .logi li{display:flex;gap:.9rem;align-items:flex-start;font-size:.94rem;color:var(--ivory-70)}
@@ -572,10 +578,13 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 .insta__box{text-align:center;display:flex;flex-direction:column;align-items:center}
 .insta__icon{width:46px;height:46px;color:var(--gold-soft);margin-bottom:1.1rem;transition:transform .8s var(--ease)}
 .insta__box:hover .insta__icon{transform:rotate(-8deg) scale(1.06)}
-.insta__handle{font-family:var(--f-title);font-weight:300;font-style:normal;font-size:clamp(1.25rem,3vw,2rem);color:var(--ivory);position:relative;margin:.3rem 0 1.2rem;word-break:break-word}
-.insta__handle::after{content:"";position:absolute;left:0;right:0;bottom:-.2rem;height:1px;background:var(--gold);transform:scaleX(.25);transition:transform .6s var(--ease)}
-.insta__handle:hover::after{transform:scaleX(1)}
-.insta__tw{margin-top:1.2rem;font-size:.7rem}
+.insta__handle{margin-bottom:0!important;font-family:var(--f-title);font-weight:300;font-style:normal;font-size:clamp(1.25rem,3vw,2rem);color:var(--ivory);position:relative;margin:.3rem 0 1.2rem;word-break:break-word}
+.insta__handle{transition:color .4s var(--ease)}
+.insta__handle:hover{color:var(--gold-soft)}
+/* Treatwell: ultima riga del sito, piccola e discreta */
+.foot__tw{text-align:center;margin-top:1.2rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.foot__tw a{color:var(--ivory-45);transition:color .4s}
+.foot__tw a:hover{color:var(--gold-soft)}
 
 .foot{padding:clamp(.5rem,2vw,1.5rem) var(--pad-x) 2rem}
 /* Distanza tra il blocco Instagram e il logo */
@@ -603,6 +612,20 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
   .nav__links{gap:1.1rem}
   .nav__links a{font-size:.66rem;letter-spacing:.16em}
 }
+/* Tablet (verticale e orizzontale a schermo intero, fino a 1366 px):
+   statistiche sotto la descrizione, più compatte; tre punti nella colonna a destra */
+@media (max-width:1024px){
+  .rev-strip{grid-template-columns:minmax(120px,150px) 1fr minmax(120px,150px)}
+}
+@media (min-width:641px) and (max-width:1366px){
+  .about__grid{grid-template-columns:1.2fr .8fr;column-gap:clamp(1.8rem,4vw,3rem);grid-template-areas:"eye eye" "text values" "facts values"}
+  .about__grid .values{align-self:center;margin-top:0;border-top:1px solid var(--line-dim)}
+  .about__grid .facts{margin-top:1.8rem}
+  .fact{padding:0}
+  .facts .fact b{font-size:1.75rem}
+  .fact span{font-size:.6rem;margin-top:.4rem}
+  .values li{padding:.85rem 0;font-size:.9rem}
+}
 /* Tablet verticale e smartphone: voci di menu nel menu "tre puntini" */
 @media (max-width:900px){
   .nav__links{display:none}
@@ -612,8 +635,7 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 @media (max-width:960px){
   .config__row{grid-template-columns:1fr 1fr}
   .config__send{grid-column:1/-1}
-  .about__grid,.hours__grid{grid-template-columns:1fr}
-  .about__side{padding-top:0;margin-top:2.5rem}
+  .hours__grid{grid-template-columns:1fr}
   .foot__grid{gap:1.5rem}
 }
 /* Smartphone: si nascondono le voci centrali e compare il menu "tre puntini" */
@@ -623,12 +645,10 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
   .dd__btn{padding:.65rem .9rem;font-size:.66rem;letter-spacing:.18em}
   .svc-grid{grid-template-columns:1fr}
   .svc:nth-child(odd){border-right:0}
-  .channels{grid-template-columns:1fr}
   .config__row{grid-template-columns:1fr}
   .config__send{width:100%}
   .hero__ctas{flex-direction:column;width:100%;max-width:320px}
   .hero__ctas .btn{width:100%}
-  .ph--low{transform:translateY(1.4rem)}
   .facts .fact b{font-size:2.2rem}
 }
 .show-sm{display:none}
@@ -637,11 +657,13 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
    ========================================================= */
 @media (max-width:640px){
   :root{--sec-y:3.6rem}
+  .eyebrow{gap:.6rem}
+  .eyebrow::before{width:10px}
   .title{font-size:1.85rem;margin:.6rem 0 1rem}
 
   /* Filtro trattamenti: tutte le voci visibili, su una o due righe, senza scorrimento */
-  .filter{flex-wrap:wrap;justify-content:center;overflow:visible;gap:.15rem .2rem;padding:.45rem .2rem;margin-bottom:1.4rem}
-  .filter button{padding:.55rem .42rem;font-size:.6rem;letter-spacing:.1em}
+  .filter{flex-wrap:wrap;justify-content:flex-start;overflow:visible;gap:.15rem .2rem;padding:0;margin-bottom:1.4rem;margin-left:-.42rem}
+  .filter button{padding:.55rem .42rem;min-height:40px;font-size:.62rem;letter-spacing:.1em}
   .filter button::after{left:.42rem;right:.42rem;bottom:.25rem}
 
   /* Riquadri servizi compatti */
@@ -649,21 +671,29 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
   .svc__icon{width:30px;height:30px;margin-bottom:.7rem}
   .svc h3{font-size:1.15rem;margin-bottom:.45rem}
   .svc p{font-size:.88rem;line-height:1.6;margin-bottom:.8rem}
-  .svc .fine-link{font-size:.7rem}
+  .svc .fine-link{font-size:.7rem;min-height:36px}
   .svc.focus{--s:1.015}
 
   /* Statistiche e canali più piccoli */
-  .fact{padding:1rem .9rem}
+  .about__grid{grid-template-columns:1fr;grid-template-areas:"eye" "text" "facts" "values"}
+  /* Recensioni su telefono: punteggio in alto, poi la recensione */
+  .rev-strip{grid-template-columns:1fr;row-gap:1rem;justify-items:center;margin-top:2.6rem}
+  .rev-strip::after{display:none}
+  .rating{justify-self:center}
+  .rating b{font-size:2rem}
+  .about__grid .facts{margin-top:1.6rem}
+  .fact{padding:0}
   .facts .fact b{font-size:1.8rem}
   .values{margin-top:1.2rem}
   .values li{padding:.7rem 0;font-size:.9rem}
-  .channel{padding:1.2rem 1.1rem}
-  .channel > svg{width:26px;height:26px;margin-bottom:.8rem}
-  .channel h3{font-size:1.3rem}
-  .channel p{font-size:.88rem;margin-bottom:.8rem}
-  .channel .fine-link{font-size:.7rem}
   .config{padding:1.2rem 1rem}
   .config__steps{display:none}
+  /* Riquadri contatto su telefono: icona ed etichetta in alto, numero sotto a tutta larghezza */
+  .channel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.5rem;row-gap:.3rem;padding:.75rem .8rem}
+  .channel__txt{display:contents}
+  .channel > svg:first-child{width:18px;height:18px}
+  .channel b{grid-column:1/-1;font-size:.95rem;letter-spacing:.04em;margin-top:0}
+  .channel__arr{display:none}
 
   /* Orari compatti */
   .week{margin-top:.6rem}
@@ -680,7 +710,7 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
   .logo3d--foot{width:82px;--depth:10px}
   .foot__h{font-size:.54rem;letter-spacing:.22em;margin-bottom:.55rem}
   .foot__links{gap:.32rem}
-  .foot__links a{font-size:.56rem;letter-spacing:.1em}
+  .foot__links a{display:inline-block;padding:.18rem 0;font-size:.58rem;letter-spacing:.1em}
   .foot__info{gap:.3rem;font-size:.66rem;line-height:1.4}
   .foot__info .num{white-space:nowrap}
   .foot__col{min-width:0;overflow-wrap:anywhere}
@@ -690,6 +720,8 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
   .foot .insta__box{margin-bottom:2rem}
 }
 @media (max-width:380px){
+  .channel{padding:.7rem .6rem}
+  .channel b{font-size:.84rem;letter-spacing:.01em}
   .dd__btn .lbl-long{display:none}
 }
 /* Schermi bassi (smartphone in orizzontale): logo più compatto */
@@ -851,17 +883,15 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
         <p class="lead reveal d2">Da oltre <span class="num">11</span> anni <strong>Giuseppe Capriati</strong> e <strong>Davide</strong> accolgono i clienti nel cuore di Japigia. Prima delle forbici, l'ascolto: capiamo cosa vuoi, poi tecnica e cura per un risultato su misura.</p>
       </div>
 
-      <div class="about__side reveal d2">
-        <div class="facts">
-          <div class="fact"><b class="num">11+</b><span>Anni di esperienza</span></div>
-          <div class="fact"><b class="num">4,8 <small style="font-size:.55em;color:var(--gold)">★</small></b><span>Su Google</span></div>
-        </div>
-        <ul class="values">
-          <li>Consulenza personalizzata a ogni appuntamento</li>
-          <li>Strumenti e spazi disinfettati dopo ogni cliente</li>
-          <li>Purificatore d'aria sempre attivo</li>
-        </ul>
+      <!-- Riquadri statistiche e tre punti: la posizione cambia con lo schermo (vedi grid-template-areas nel CSS) -->
+      <div class="facts reveal d2">
+        <div class="fact"><b class="num">11+</b><span>Anni di esperienza</span></div>
       </div>
+      <ul class="values reveal d3">
+        <li>Consulenza personalizzata a ogni appuntamento</li>
+        <li>Strumenti e spazi disinfettati dopo ogni cliente</li>
+        <li>Purificatore d'aria sempre attivo</li>
+      </ul>
     </div>
   </div>
 
@@ -882,6 +912,46 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
       <figure class="ph"><img data-asset="g5" alt="Styling lungo pettinato"></figure>
     </div>
   </div>
+
+  <!-- =========================================================
+       RECENSIONI GOOGLE — fascia compatta sotto la galleria
+       (a sinistra punteggio e stelle, al centro le recensioni che scorrono)
+       ========================================================= -->
+  <div class="wrap">
+    <div class="rev-strip reveal" id="recensioni">
+      <div class="rating">
+        <b class="num">4,8</b>
+        <div>
+          <div class="stars" aria-label="4,8 stelle su 5">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          </div>
+          <small>Su Google</small>
+        </div>
+      </div>
+
+      <!-- Scorrimento automatico ogni 6 s; si ferma solo con un clic sulla recensione -->
+      <div class="slider" id="slider">
+        <!-- Freccette ai lati della recensione -->
+        <div class="slider__row">
+        <button class="arrow" data-dir="-1" aria-label="Recensione precedente"><svg><use href="#i-left"/></svg></button>
+        <div class="slider__viewport">
+          <div class="slider__track">
+          <div class="review"><blockquote>“Servizio eccellente e i ragazzi che lavorano ancora di più, ho accompagnato mio marito.”</blockquote></div>
+          <div class="review"><blockquote>“Sono stato 15 gg fa per la 1ª volta. Gentilezza, innovazione e competenza fanno sì che ogni cliente si senta coccolato e curato dall’inizio alla fine. Sono stati attenti ad ogni minimo particolare mettendoti a tuo agio. Complimenti ragazzi! 5 stelle meritate!”</blockquote></div>
+          <div class="review"><blockquote>“Ambiente e staff accogliente, favolosi, tutti molto bravi nel loro mestiere.”</blockquote></div>
+          <div class="review"><blockquote>“Ambiente e personale eccellenti. Accolto con gentilezza e in modo da sentirmi a casa. Se ci vai una volta, ci vorrai andare sempre.”</blockquote></div>
+          <div class="review"><blockquote>“Bravissimi nel taglio, simpatici ed educati, ci ritornerò.”</blockquote></div>
+          <div class="review"><blockquote>“Professionali, veloci e cordiali, sono andato più volte a farmi tagliare i capelli e non sono mai stato deluso.”</blockquote></div>
+          </div>
+        </div>
+        <button class="arrow" data-dir="1" aria-label="Recensione successiva"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="reviews__link">
+          <a class="fine-link" target="_blank" rel="noopener" href="https://www.google.com/search?q=Hair+Style+di+Capriati+Giuseppe+Bari+recensioni">Leggi tutte le recensioni su Google <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- =========================================================
@@ -896,7 +966,6 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 
     <!-- Barra filtro categorie -->
     <nav class="filter reveal" id="filter" aria-label="Filtra i trattamenti">
-      <button class="active" data-f="all">Tutti</button>
       <button data-f="taglio">Taglio</button>
       <button data-f="barba">Barba</button>
       <button data-f="cute">Trattamenti</button>
@@ -907,97 +976,31 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
       <!-- Servizio 1 -->
       <article class="svc tilt reveal" data-cat="taglio">
         <svg class="svc__icon"><use href="#i-scissors"/></svg>
-        <h3>Taglio Maschile Sartoriale</h3>
-        <p>Dai tagli classici e intramontabili alle sfumature e tendenze moderne.</p>
-        <a class="fine-link js-wa" data-msg="Ciao! Vorrei richiedere un appuntamento per il servizio Taglio Maschile Sartoriale." target="_blank" rel="noopener">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <h3>Taglio Maschile</h3>
+        <p>Classico o moderno, sfumature comprese.</p>
+        <a class="fine-link js-book" href="#config" data-service="Taglio Maschile">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
       </article>
       <!-- Servizio 2 -->
       <article class="svc tilt reveal d1" data-cat="barba">
         <svg class="svc__icon"><use href="#i-razor"/></svg>
         <h3>Barba &amp; Rasatura Tradizionale</h3>
-        <p>Definizione precisa dei contorni e rituali di rasatura tradizionale per un risultato impeccabile.</p>
-        <a class="fine-link js-wa" data-msg="Ciao! Vorrei richiedere un appuntamento per il servizio Barba & Rasatura Tradizionale." target="_blank" rel="noopener">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <p>Contorni precisi e rasatura tradizionale.</p>
+        <a class="fine-link js-book" href="#config" data-service="Barba &amp; Rasatura Tradizionale">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
       </article>
       <!-- Servizio 3 -->
       <article class="svc tilt reveal" data-cat="cute">
         <svg class="svc__icon"><use href="#i-drop"/></svg>
         <h3>Trattamenti Capelli &amp; Cute</h3>
-        <p>Detersione, idratazione e cura profonda per mantenere capelli e barba sani, forti e luminosi.</p>
-        <a class="fine-link js-wa" data-msg="Ciao! Vorrei richiedere un appuntamento per il servizio Trattamenti Capelli & Cute." target="_blank" rel="noopener">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <p>Detersione e cura per capelli e barba sani.</p>
+        <a class="fine-link js-book" href="#config" data-service="Trattamenti Capelli &amp; Cute">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
       </article>
       <!-- Servizio 4 -->
       <article class="svc tilt reveal d1" data-cat="styling">
         <svg class="svc__icon"><use href="#i-eye"/></svg>
         <h3>Consulenza d'Immagine &amp; Styling</h3>
-        <p>Analisi personalizzata guidata dall'esperienza di Giuseppe Capriati e del suo team.</p>
-        <a class="fine-link js-wa" data-msg="Ciao! Vorrei richiedere un appuntamento per il servizio Consulenza d'Immagine & Styling." target="_blank" rel="noopener">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <p>Lo stile giusto per te, con Giuseppe e il suo team.</p>
+        <a class="fine-link js-book" href="#config" data-service="Consulenza d'Immagine &amp; Styling">Richiedi appuntamento <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></a>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     SEZIONE 4 — RECENSIONI GOOGLE
-     ========================================================= -->
-<section class="reviews" id="recensioni">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Recensioni</span>
-      <h2 class="title reveal d1">La parola ai <em>nostri clienti</em></h2>
-      <div class="rating reveal d2">
-        <b class="num">4,8</b>
-        <div>
-          <div class="stars" aria-label="4,8 stelle su 5">
-            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
-          </div>
-          <small>Su Google · <span class="num">58</span> recensioni</small>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slider: scorre ogni 5,5 s; si ferma solo cliccando su una recensione -->
-    <div class="slider reveal d2" id="slider">
-      <div class="slider__viewport">
-        <div class="slider__track">
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Servizio eccellente e i ragazzi che lavorano ancora di più, ho accompagnato mio marito.</blockquote>
-          </div>
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Sono stato 15 gg fa per la 1ª volta. Gentilezza, innovazione e competenza fanno sì che ogni cliente si senta coccolato e curato dall’inizio alla fine. Sono stati attenti ad ogni minimo particolare mettendoti a tuo agio. Complimenti ragazzi! 5 stelle meritate!</blockquote>
-          </div>
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Ambiente e staff accogliente, favolosi, tutti molto bravi nel loro mestiere.</blockquote>
-          </div>
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Ambiente e personale eccellenti. Accolto con gentilezza e in modo da sentirmi a casa. Se ci vai una volta, ci vorrai andare sempre.</blockquote>
-          </div>
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Bravissimi nel taglio, simpatici ed educati, ci ritornerò.</blockquote>
-          </div>
-          <div class="review">
-            <div class="review__q">“</div>
-            <blockquote>Professionali, veloci e cordiali, sono andato più volte a farmi tagliare i capelli e non sono mai stato deluso.</blockquote>
-          </div>
-        </div>
-      </div>
-
-      <div class="slider__ctrl">
-        <button class="arrow" data-dir="-1" aria-label="Recensione precedente"><svg><use href="#i-left"/></svg></button>
-        <div class="dots" id="dots"></div>
-        <button class="arrow" data-dir="1" aria-label="Recensione successiva"><svg><use href="#i-arrow"/></svg></button>
-      </div>
-    </div>
-
-    <div class="reviews__link reveal">
-      <a class="fine-link" target="_blank" rel="noopener"
-         href="https://www.google.com/search?q=Hair+Style+di+Capriati+Giuseppe+Bari+recensioni">
-        Leggi tutte le 58 recensioni su Google <span class="arr">→</span>
-      </a>
     </div>
   </div>
 </section>
@@ -1010,25 +1013,8 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
     <div class="sec-head">
       <span class="eyebrow reveal">Prenota</span>
       <h2 class="title reveal d1">Il tuo appuntamento, <em>a modo tuo</em></h2>
-      <p class="lead reveal d2">Scegli il canale che preferisci: ti rispondiamo personalmente.</p>
     </div>
 
-    <div class="channels">
-      <a class="channel tilt reveal js-wa" data-msg="Ciao, vorrei prenotare un appuntamento." target="_blank" rel="noopener">
-        <svg><use href="#i-wa"/></svg>
-        <small>WhatsApp</small>
-        <h3 class="num">388 470 7406</h3>
-        <p>Scrivici e organizziamo insieme giorno e orario.</p>
-        <span class="fine-link">Scrivi ora <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="channel tilt reveal d1" href="tel:+393884707406">
-        <svg><use href="#i-phone"/></svg>
-        <small>Telefono</small>
-        <h3 class="num">388 470 7406</h3>
-        <p>Chiamaci negli orari di apertura del salone.</p>
-        <span class="fine-link">Chiama ora <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
 
     <!-- =========================================================
          CONFIGURATORE WHATSAPP — "Prenota in un clic"
@@ -1037,7 +1023,7 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
     <div class="config reveal" id="config">
       <div class="config__head">
         <div>
-          <span class="eyebrow">Prenota in un clic su WhatsApp</span>
+          <span class="eyebrow">Prenota con un clic su WhatsApp</span>
           <p class="config__intro">Scegli il servizio e la fascia oraria: il testo è già pronto, ti basta premere il pulsante per inviarlo.</p>
         </div>
         <!-- Tre passaggi in miniatura: rassicurano sulla semplicità -->
@@ -1079,6 +1065,19 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
       <p class="config__preview" id="cfgPreview"><span>Messaggio pronto</span><em></em></p>
       <p class="config__note">Ti risponderemo su WhatsApp per organizzare insieme giorno e orario.</p>
     </div>
+    <!-- Contatti diretti: due riquadri piccoli affiancati (WhatsApp a sinistra, Telefono a destra) -->
+    <div class="channels">
+      <a class="channel reveal js-wa" data-msg="Ciao, vorrei prenotare un appuntamento." target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg>
+        <span class="channel__txt"><small>WhatsApp</small><b class="num">388 470 7406</b></span>
+        <svg class="channel__arr"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="channel channel--soft reveal d1" href="tel:+393884707406">
+        <svg><use href="#i-phone"/></svg>
+        <span class="channel__txt"><small>Telefono</small><b class="num">388 470 7406</b></span>
+        <svg class="channel__arr"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1105,7 +1104,7 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
 
       <div>
         <span class="eyebrow reveal">Dove trovarci</span>
-        <p class="addr reveal d1">Via Daunia 17/19<br>70126 Bari (BA)<small>Zona Japigia</small></p>
+        <a class="addr reveal d1" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Daunia+17%2F19%2C+70126+Bari+BA" target="_blank" rel="noopener">Via Daunia 17/19<br>70126 Bari (BA)<small>Zona Japigia · Indicazioni →</small></a>
         <ul class="logi reveal d2">
           <li><svg><use href="#i-park"/></svg>Parcheggio gratuito disponibile in zona.</li>
         </ul>
@@ -1138,9 +1137,6 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
       <svg class="insta__icon"><use href="#i-ig"/></svg>
       <span class="eyebrow">Seguici su Instagram</span>
       <a class="insta__handle" href="https://www.instagram.com/hairstyle_capriatigiuseppe/" target="_blank" rel="noopener">@hairstyle_capriatigiuseppe</a>
-      <p class="lead" style="margin:0 auto;text-align:center">Scopri i nostri lavori giorno dopo giorno.</p>
-      <!-- Treatwell: solo consultazione, non è un canale di prenotazione del sito -->
-      <a class="fine-link insta__tw" href="https://www.treatwell.it/salone/hair-style-capriati-giuseppe/" target="_blank" rel="noopener">Siamo anche su Treatwell <span class="arr">→</span></a>
     </div>
 
     <div class="foot__grid">
@@ -1187,6 +1183,8 @@ footer   {background:linear-gradient(180deg,var(--t-hours) 0%,var(--t-insta) 40%
       <span>© <span id="year"></span> Hair Style di Capriati Giuseppe · Bari</span>
       <span>Barber Shop · Zona Japigia</span>
     </div>
+    <!-- Treatwell: solo consultazione, ultima voce in fondo al sito -->
+    <p class="foot__tw"><a href="https://www.treatwell.it/salone/hair-style-capriati-giuseppe/" target="_blank" rel="noopener">Siamo anche su Treatwell →</a></p>
   </div>
 </footer>
 
@@ -1246,8 +1244,14 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
     // evidenzia la sezione corrente
-    let current = -1;
-    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * .4) current = i; });
+    // voce attiva = sezione più vicina sopra il 40% dello schermo (funziona anche se l'ordine del menu
+    // non coincide con l'ordine nella pagina, es. Recensioni dentro "Chi Siamo")
+    let current = -1, best = -Infinity;
+    sections.forEach((s, i) => {
+      if (!s) return;
+      const top = s.getBoundingClientRect().top;
+      if (top < window.innerHeight * .4 && top > best){ best = top; current = i; }
+    });
     links.forEach((a, i) => a.classList.toggle("active", i === current));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -1345,8 +1349,17 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
   /* ---------- Filtro servizi (barra in alto + click diretto sulle schede) ---------- */
   const filterBtns = document.querySelectorAll("#filter button");
   const svcs = document.querySelectorAll(".svc");
+  // All'apertura nessuna categoria è attiva e tutte le schede sono visibili normalmente.
+  // Selezionando una categoria (dalla barra o toccando la scheda) quella si evidenzia;
+  // toccandola di nuovo si torna alla vista completa.
+  let currentF = "all";
   function selectService(f, scroll){
-    filterBtns.forEach(x => x.classList.toggle("active", x.dataset.f === f));
+    if (f === currentF) f = "all";
+    currentF = f;
+    filterBtns.forEach(x => {
+      x.classList.toggle("active", x.dataset.f === f);
+      x.setAttribute("aria-pressed", x.dataset.f === f);
+    });
     svcs.forEach(s => {
       const match = f === "all" || s.dataset.cat === f;
       s.classList.toggle("dim", !match);
@@ -1372,20 +1385,12 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
   const slider = document.getElementById("slider");
   const viewport = slider.querySelector(".slider__viewport");
   const slides = [...slider.querySelectorAll(".review")];
-  const dotsBox = document.getElementById("dots");
   const INTERVAL = 6000; // millisecondi tra una recensione e l'altra
   let idx = 0, timer = null, paused = false;
 
-  slides.forEach((_, i) => {
-    const d = document.createElement("button");
-    d.setAttribute("aria-label", `Recensione ${i + 1}`);
-    d.addEventListener("click", () => { go(i); restart(); });
-    dotsBox.appendChild(d);
-  });
   function go(i){
     idx = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("active", k === idx));
-    [...dotsBox.children].forEach((d, k) => d.classList.toggle("active", k === idx));
   }
   function restart(){
     clearTimeout(timer);
@@ -1441,8 +1446,6 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
       });
       built += origW;
     }
-    // alternanza regolare: posizioni pari in alto, dispari in basso
-    [...mTrack.children].forEach((el, i) => el.classList.toggle("ph--low", i % 2 === 1));
     offset = offset % unitWidth;
   }
   function tick(now){
@@ -1469,15 +1472,27 @@ const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
   const cfgPreview = document.querySelector("#cfgPreview em");
   function buildMsg(){
     const fascia = cfgTime.value === "Indifferente"
-      ? "per la fascia oraria mi è indifferente"
-      : `fascia oraria indicativa: ${cfgTime.value}`;
-    return `Ciao! Vorrei richiedere un appuntamento per il servizio ${cfgService.value}, ${fascia}. Attendo vostra conferma per giorno e orario. Grazie!`;
+      ? "orario indifferente"
+      : `fascia oraria: ${cfgTime.value}`;
+    return `Ciao, vorrei prenotare un appuntamento. Servizio: ${cfgService.value}, ${fascia}.`;
   }
   function updatePreview(){ cfgPreview.textContent = buildMsg(); }
   cfgService.addEventListener("change", updatePreview);
   cfgTime.addEventListener("change", updatePreview);
   updatePreview();
   document.getElementById("cfgSend").addEventListener("click", () => window.open(waLink(buildMsg()), "_blank", "noopener"));
+
+  /* "Richiedi appuntamento" nei servizi: porta al blocco WhatsApp e imposta quel servizio */
+  const cfgBox = document.getElementById("config");
+  document.querySelectorAll(".js-book").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const val = a.dataset.service;
+    if ([...cfgService.options].some(o => o.value === val)) cfgService.value = val;
+    updatePreview();
+    const top = cfgBox.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    cfgBox.classList.remove("flash"); void cfgBox.offsetWidth; cfgBox.classList.add("flash");
+  }));
 
   /* ---------- Orari: evidenzia il giorno corrente ---------- */
   const today = new Date().getDay();
